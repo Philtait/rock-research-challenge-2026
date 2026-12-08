@@ -189,7 +189,8 @@ with st.sidebar:
         "3. **Market**: how have the stocks performed?\n"
         "4. **Macro**: what happened in the economy?\n"
         "5. **Evidence**: how are the two linked?\n"
-        "6. **Outlook**: what should an investor do now?")
+        "6. **Outlook**: what should an investor do now?\n"
+        "7. **Glossary**: plain-English meanings of every term")
     st.divider()
     st.markdown(
         "**Kaggle notebooks**\n"
@@ -206,45 +207,83 @@ with st.sidebar:
                "licensed and are not published here.")
 
 tabs = st.tabs(["Overview", "Data & Process", "Market", "Macro",
-                "Evidence", "Outlook & Recommendations"])
+                "Evidence", "Outlook & Recommendations", "Glossary"])
 
 # ---------------------------------------------------------------------------
 # TAB 1: OVERVIEW
 # ---------------------------------------------------------------------------
 with tabs[0]:
+    with st.container(border=True):
+        st.markdown("### Start here: how to read this dashboard")
+        st.markdown(
+            "**What this is about.** Nine Kenyan manufacturing companies, such as East African "
+            "Breweries (EABL) and BAT Kenya, sell shares on the Nairobi Securities Exchange "
+            "(NSE). Anyone can buy those shares. We asked a simple question: **when the "
+            "economy changes, for example when interest rates or prices go up, what happens "
+            "to the value of these shares?** We then used the answer to suggest what an "
+            "investor should do over the next 12 months.\n\n"
+            "**How the pages work.**\n"
+            "- Read the tabs from left to right. Each tab answers one question.\n"
+            "- Every chart's **title tells you the finding** in one sentence. Below each chart, "
+            "*How to read this* explains the chart and *What it means* explains why it matters.\n"
+            "- **Blue** marks the point of a chart, **orange** marks a fall or a risk, and "
+            "**grey** is background for comparison.\n"
+            "- **2026\\*** means 2026 is not over yet: stock data run to 6 Nov 2026 and index "
+            "data to 29 Jun 2026.\n"
+            "- New to markets? The **Glossary** tab explains every term in plain words.")
+
     st.header("1. Executive summary")
-    st.info("**Our 12-month view: Neutral / Selective.** Interest rates are the clearest "
-            "driver of manufacturing share prices. The rate cuts that powered the 2024 to "
-            "2026 rally have stopped, and inflation and fuel costs are rising. We favour the "
-            "liquid leaders, **EABL** and **BAT**, and would take profits in small caps.")
+    st.info("**Our 12-month view: Neutral / Selective.** *Neutral* means we expect the "
+            "manufacturing sector as a whole to perform roughly in line with the overall "
+            "market, neither much better nor much worse. *Selective* means the best "
+            "opportunities lie in choosing individual companies rather than buying the whole "
+            "sector. Interest rates are the clearest influence on these share prices. The "
+            "interest rate cuts that helped prices rise from 2024 to 2026 have stopped, and "
+            "living costs and fuel prices are rising. We prefer the two largest and most "
+            "actively traded companies, **EABL** and **BAT**, and suggest selling part of "
+            "the holdings in smaller companies whose prices have already risen sharply.")
 
     c1, c2, c3, c4 = st.columns(4)
-    c1.metric("Avg monthly sector return, rate-cut months", "+2.91%",
-              "vs +0.39% on hold", delta_color="off", delta_arrow="off", border=True)
+    c1.metric("Monthly return, rate-cut months", "+2.91%",
+              "vs +0.39% on hold", delta_color="off", delta_arrow="off", border=True,
+              help="Return = how much a share price went up or down, in %. This is the "
+                   "average across the 8 manufacturers in months when the Central Bank "
+                   "was cutting interest rates.")
     c2.metric("Central Bank Rate", "8.75%", "unchanged since Feb 2026",
-              delta_color="off", delta_arrow="off", border=True)
+              delta_color="off", delta_arrow="off", border=True,
+              help="The interest rate set by the Central Bank of Kenya. Banks' lending "
+                   "rates follow it.")
     c3.metric("Inflation, Sep 2026", "6.8%", "+2.4 pts since Mar 2026",
-              delta_color="inverse", border=True)
+              delta_color="inverse", border=True,
+              help="How fast prices of everyday goods are rising, compared with a year "
+                   "earlier.")
     c4.metric("EABL + BAT share of trading", "95%", "last 12 months",
-              delta_color="off", delta_arrow="off", border=True)
+              delta_color="off", delta_arrow="off", border=True,
+              help="Of all the money spent buying and selling these 8 companies' shares, "
+                   "95% went to EABL and BAT.")
 
     st.subheader("The story in three acts")
     a1, a2, a3 = st.columns(3)
     with a1:
-        st.markdown("##### 1. 2022 to 2023: the squeeze")
-        st.write("The CBR rose from 7% to 13%, the shilling fell to 161 per dollar and "
-                 "kerosene hit KES 205. The PMI was below 50 in 10 of 12 months of 2023. "
-                 "The NASI fell 23% and then 28%, bottoming in November 2023.")
+        st.markdown("##### 1. 2022 to 2023: hard times")
+        st.write("The Central Bank Rate (CBR), the interest rate set by the Central Bank of "
+                 "Kenya, rose from 7% to 13%, making loans more expensive. The shilling "
+                 "weakened to 161 per US dollar and kerosene reached KES 205 a litre. A "
+                 "monthly business survey (the PMI) showed conditions getting worse in 10 of "
+                 "12 months of 2023. The NASI, which tracks the prices of all shares on the "
+                 "NSE, fell 23% and then 28%, reaching its lowest point in November 2023.")
     with a2:
         st.markdown("##### 2. 2024 to 2025: the recovery")
-        st.write("The CBK cut rates 10 times to 8.75%, the shilling settled near 129.9 and "
+        st.write("The Central Bank cut its rate 10 times to 8.75%, the shilling "
+                 "strengthened and settled near 129.9 per dollar, and "
                  "private credit began to recover from its January 2025 low of -2.9%. The NASI rose 34% in 2024 and 51% in "
                  "2025.")
     with a3:
-        st.markdown("##### 3. 2026: tailwinds fading")
-        st.write("Rates have been on hold since February, inflation rose from 4.4% to 6.8%, "
-                 "kerosene jumped 25% in June and the PMI hovers around 50. Hold months have "
-                 "historically delivered much weaker returns.")
+        st.markdown("##### 3. 2026: the support is fading")
+        st.write("Interest rates have not changed since February, inflation (the rise in "
+                 "everyday prices) went from 4.4% to 6.8%, kerosene jumped 25% in June, and "
+                 "the business survey sits around 50, meaning little change. In past months "
+                 "when rates were unchanged, share prices rose much more slowly.")
 
     st.subheader("Team Market Movers")
     st.dataframe(pd.DataFrame({
@@ -259,7 +298,10 @@ with tabs[0]:
 
     st.header("2. Introduction and objective")
     st.write(
-        "A share price reflects investors' expectations of a company's future profits. "
+        "A **share** is a small piece of ownership in a company, and its **share price** is "
+        "what buyers pay for it on the stock exchange. The price reflects what investors "
+        "expect the company to earn in future. The **return** is the percentage change in "
+        "the price over a period: a rise from KES 100 to KES 110 is a 10% return. "
         "Manufacturers' profits depend on borrowing costs, input prices, consumer demand and "
         "the exchange rate, so macroeconomic conditions should influence their share prices. "
         "This study aims to:\n"
@@ -353,11 +395,18 @@ with tabs[1]:
         "4. **Coverage**: start and end dates, frequency, rows per year, longest gap\n"
         "5. **Descriptive statistics**: minimum, maximum, mean, median, mode and range\n"
         "6. **Visualisation** and **written findings**\n\n"
-        "We then built an **equal-weighted monthly index of eight manufacturers** "
-        "(July 2017 = 100) and merged it with the macroeconomic series. Two tests measured "
-        "the links: **lagged correlation** (0, 3 and 6 months) and **regime analysis**, which "
-        "labels each month as cutting, hiking or holding from the six-month change in the CBR "
-        "and compares average returns across the three groups.")
+        "We then built a **sector index**: one number per month that tracks the eight "
+        "manufacturers together. Each company counts equally (*equal-weighted*), and the "
+        "index starts at 100 in July 2017, so a reading of 150 means the group is worth 50% "
+        "more than at the start. We compared this index with the economic data in two ways:\n"
+        "- **Correlation**: a score from -1 to +1 that shows whether two things tend to move "
+        "together. +1 means they always rise together, -1 means one always falls when the "
+        "other rises, and 0 means no link. We also compared each economic figure with share "
+        "returns 3 and 6 months later, because changes in the economy can take time to "
+        "affect companies (a *lag*).\n"
+        "- **Regime analysis**: we sorted every month into one of three groups, depending on "
+        "whether the Central Bank had been raising, cutting or holding its rate over the "
+        "previous six months, and compared the average share return in each group.")
 
     st.subheader("Examples of corrected values")
     st.dataframe(pd.DataFrame({
@@ -380,6 +429,9 @@ with tabs[2]:
              "who is doing the buying?**")
 
     # --- Chart 1: NASI yearly change -------------------------------------
+    st.caption("**Key term:** the **NASI** (NSE All Share Index) is a single number that "
+               "tracks the prices of all shares on the Nairobi Securities Exchange. If the "
+               "NASI rises 10%, shares overall are worth about 10% more.")
     chart_title("Two bad years, then the market more than doubled",
                 "NASI (NSE All Share Index) change per calendar year, %. 2026* = to 29 Jun 2026.")
     nasi_chg = nasi.dropna(subset=["Change %"])
@@ -400,17 +452,18 @@ with tabs[2]:
     show(year_axis(fig))
     chart_notes(
         "Each bar is one year's change in the whole market. Orange bars are the 2022 to "
-        "2023 sell-off; blue bars are the recovery.",
+        "2023 fall in prices; blue bars are the recovery.",
         "The market fell 23.4% in 2022 and 27.7% in 2023, then rose 34.1%, 51.1% and 19.4%. "
         "It bottomed at 85.54 on 7 Nov 2023 and reached 222.82 on 29 Jun 2026, 160.5% above "
-        "the low. The manufacturers followed the same U-shape.")
+        "the low. The manufacturing shares followed the same pattern: a steep fall, then a "
+        "strong recovery.")
 
     st.divider()
 
     # --- Chart 2: 12-month change -----------------------------------------
     left, right = st.columns(2)
     with left:
-        chart_title("Small caps led the last year; EABL and BAT lagged",
+        chart_title("Smaller companies rose most last year; EABL and BAT rose less",
                     "Share price change over 12 months, 6 Nov 2025 to 6 Nov 2026, %.")
         s = change_12m.sort_values()
         colours = [RISK if v < 0 else ACCENT if t in ("EABL", "BAT") else CONTEXT
@@ -426,7 +479,8 @@ with tabs[2]:
             "Longer bars mean bigger gains. Blue marks our two preferred stocks; orange is "
             "the only faller.",
             "Unga (+51.9%), BOC (+44.4%) and Carbacid (+37.2%) have already run hard. EABL "
-            "(+10.7%) and BAT (+23.1%) rose less, which leaves more room if conditions hold.")
+            "(+10.7%) and BAT (+23.1%) rose less, so their prices have more room to rise if "
+            "conditions stay steady.")
 
     # --- Chart 3: liquidity ---------------------------------------------------
     with right:
@@ -443,8 +497,9 @@ with tabs[2]:
         fig.update_xaxes(title="% of traded value", range=[0, 85])
         show(fig, height=340)
         chart_notes(
-            "Each bar is one stock's share of all money traded in the sector. Hover to see "
-            "the average value traded per day.",
+            "Each bar is one stock's share of all the money spent buying and selling these "
+            "shares. Hover to see the average value traded per day. A stock that trades "
+            "often is called **liquid**; one that rarely trades is **thinly traded**.",
             "EABL (71%, about KES 49m a day) and BAT (24%, about KES 16m a day) are the only "
             "stocks a large investor can buy or sell easily. The others trade under KES 2m a "
             "day, so a few trades can move their prices sharply.")
@@ -476,9 +531,10 @@ with tabs[2]:
     # --- Chart 5: foreign flows ------------------------------------------------
     left, right = st.columns(2)
     with left:
-        chart_title("Foreign investors kept selling; local investors drove the rally",
-                    "Net foreign flow into EABL and BAT combined, KES bn per year. "
-                    "Below zero = foreigners sold more than they bought.")
+        chart_title("Foreign investors kept selling; Kenyan investors drove the recovery",
+                    "Net foreign flow into EABL and BAT combined, KES bn per year. Net foreign "
+                    "flow = shares bought by foreign investors minus shares they sold. Below "
+                    "zero = foreigners sold more than they bought.")
         colours = [RISK if v < 0 else ACCENT for v in flows["EABL + BAT"]]
         fig = go.Figure(go.Bar(
             x=flows["Year"], y=flows["EABL + BAT"], marker_color=colours,
@@ -492,13 +548,15 @@ with tabs[2]:
         chart_notes(
             "Orange bars are net foreign selling. Hover to split the total into EABL and BAT.",
             "Foreigners sold about KES 3.1bn of EABL and KES 1.3bn of BAT in 2026, and have "
-            "sold BAT every year since 2020. Prices still rose, so the rally rests on local "
-            "buyers. A return of foreign buying would be an upside risk.")
+            "sold BAT every year since 2020. Prices still rose, so the recovery rests on Kenyan "
+            "buyers. If foreign investors start buying again, prices could rise more than "
+            "we expect.")
 
     # --- Chart 6: volatility ---------------------------------------------------
     with right:
         chart_title("Single stocks swing two to four times more than the market",
-                    "Annual volatility (standard deviation of daily returns × √252), %.")
+                    "Annual volatility, %: how much a price typically moves up and down in a "
+                    "year (standard deviation of daily returns × √252).")
         v = volatility.sort_values()
         colours = [CONTEXT if t == "NASI" else ACCENT if t in ("EABL", "BAT") else RISK
                    for t in v.index]
@@ -510,14 +568,18 @@ with tabs[2]:
         show(fig, height=340)
         chart_notes(
             "Longer bars mean bumpier prices. Grey is the whole market (NASI) for comparison.",
-            "EABL (31%) and BAT (28%) are the steadiest manufacturers. Small caps swing 40% "
-            "to 63% a year, so position sizes in them should be small.")
+            "EABL (31%) and BAT (28%) are the steadiest manufacturers. Smaller companies swing 40% "
+            "to 63% a year, so an investor should put only a small part of their money in "
+            "them.")
 
 # ---------------------------------------------------------------------------
 # TAB 4: MACRO
 # ---------------------------------------------------------------------------
 with tabs[3]:
     st.header("5. How the macroeconomy affects manufacturers")
+    st.write("The *macroeconomy* means the economy as a whole: interest rates, prices, "
+             "the exchange rate, fuel costs and overall business activity. Here is why each "
+             "one matters to a manufacturer:")
     st.write(
         "- **Interest rates**: higher rates raise borrowing costs, reduce consumer spending, "
         "and make government securities more attractive than shares.\n"
@@ -525,7 +587,10 @@ with tabs[3]:
         "- **Exchange rate**: manufacturers import machinery, packaging and raw materials, "
         "so a weaker shilling raises their costs.\n"
         "- **Fuel**: energy is a major cost in production and distribution.\n"
-        "- **PMI and credit**: both indicate overall business activity and demand.")
+        "- **PMI and credit**: the PMI (Purchasing Managers' Index) is a monthly survey of "
+        "businesses; above 50 means conditions are improving, below 50 means they are getting "
+        "worse. Private credit growth shows how fast bank lending to businesses and "
+        "households is growing. Both indicate overall business activity and demand.")
 
     st.header("6.2 Macroeconomic findings")
 
@@ -548,11 +613,13 @@ with tabs[3]:
     fig.update_xaxes(title=None)
     show(fig, height=380)
     chart_notes(
-        "The line is the CBK's policy rate. Shaded bands mark when the rate was rising "
-        "(orange), falling (blue) and unchanged (grey).",
-        "The tightening from May 2022 to Feb 2024 matches the market's sell-off, and the 10 "
-        "cuts from Aug 2024 match the rally. Since Feb 2026 the rate has not moved, so this "
-        "tailwind has stopped.")
+        "The line is the Central Bank Rate (CBR), the interest rate the Central Bank of "
+        "Kenya sets to control inflation. When it rises, loans get more expensive across the "
+        "economy. Shaded bands mark when the rate was rising (orange), falling (blue) and "
+        "unchanged (grey).",
+        "The rate rises from May 2022 to Feb 2024 line up with the fall in share prices, and the 10 "
+        "cuts from Aug 2024 match the recovery. Since Feb 2026 the rate has not moved, so "
+        "this source of support for share prices has stopped.")
 
     st.divider()
 
@@ -616,12 +683,18 @@ with tabs[3]:
     m7.metric("Private credit growth, Sep", "10.6%", "from -2.9% in Jan 2025", border=True)
     m8.metric("USD/KES, Sep", "129.79", "stable since mid-2024",
               delta_color="off", delta_arrow="off", border=True)
+    st.caption("**Key terms:** a **Treasury bill (T-bill)** is a short-term loan to the "
+               "government; the 91-day rate is what it pays for three months. The **real "
+               "rate** is the T-bill rate minus inflation, i.e. what a saver really earns "
+               "after rising prices. **Private credit growth** is how fast bank lending to "
+               "businesses and households is growing.")
     st.caption("**How to read this:** green means the change helps manufacturers and red "
                "means it hurts; grey is neutral. Inflation, T-bills and fuel show red when "
                "they rise, because higher costs and rates hurt.")
     st.markdown(
         "**What it means:** inflation rose from 4.4% (March) to 6.8% (September), close to "
-        "the CBK's 7.5% ceiling. The real T-bill rate fell from about 3.3% to 2.0%. Kerosene "
+        "the top of the Central Bank's target range (7.5%). The real T-bill rate fell from "
+        "about 3.3% to 2.0%. Kerosene "
         "rose 25.3% in June after peaking at KES 205.06 in Oct 2023. Credit and the shilling "
         "are still supportive, but further rate cuts look unlikely while inflation rises.")
     with st.expander("Show the monthly figures (Jun to Sep 2026)"):
@@ -633,13 +706,16 @@ with tabs[3]:
 with tabs[4]:
     st.header("6.3 Evidence of the macro–market link")
     st.write("This tab answers: **which macro conditions actually move manufacturing share "
-             "prices?** We tested every series two ways: average returns in each interest "
-             "rate regime, and correlations at different time lags.")
+             "prices?** We tested this in two ways: (1) we grouped months by what the "
+             "Central Bank was doing with interest rates and compared average share returns, "
+             "and (2) we measured correlation, a score of how closely each economic figure "
+             "moves with share returns.")
 
     # --- Chart 10: regimes ------------------------------------------------------
-    chart_title("Manufacturers gained about seven times more per month when rates were being cut",
+    chart_title("Manufacturing shares gained about seven times more per month when interest "
+                "rates were being cut",
                 "Average monthly share price return of an equal-weighted index of 8 "
-                "manufacturers, by CBR regime, 2021 to 2026, %.")
+                "manufacturers, grouped by what the Central Bank was doing with its rate, 2021 to 2026, %.")
     colours = [ACCENT if r == "Cutting" else CONTEXT for r in regimes["Regime"]]
     labels = [f"{s:+.2f}% a month<br>≈ {y:+.1f}% a year · {m} months"
               for s, y, m in zip(regimes["Sector"], regimes["Sector, compounded per year %"],
@@ -658,9 +734,9 @@ with tabs[4]:
         "Each month from 2021 is labelled by what the CBR did over the previous six months: "
         "cutting, hiking or on hold. Bars show the sector's average return in those months.",
         "Cutting months averaged +2.91% (about +41% a year), against +0.45% when hiking and "
-        "+0.39% on hold. The CBR has been on hold since Feb 2026, the regime with the weakest "
-        "returns, and EABL averaged -1.90% a month in hold months.")
-    with st.expander("Show EABL and BAT by regime"):
+        "+0.39% on hold. Rates have been on hold since Feb 2026, the situation with the "
+        "weakest returns, and EABL averaged -1.90% a month in those months.")
+    with st.expander("Show EABL and BAT in each rate group"):
         st.dataframe(regimes.set_index("Regime"), width="stretch")
 
     st.divider()
@@ -680,19 +756,22 @@ with tabs[4]:
     fig.update_xaxes(side="top", showgrid=False)
     show(fig, height=380)
     chart_notes(
-        "Correlation runs from -1 to +1; 0 means no link. With about 100 months of data, "
-        "only values beyond ±0.2 stand out from random noise. Orange cells are negative "
-        "links, blue cells positive.",
-        "A rise in the CBR is followed by weaker returns six months later (-0.21). Credit "
-        "growth shows -0.28 at six months, which runs against intuition, so we treat it as "
-        "inconclusive. All other values lie between -0.16 and +0.09: macro conditions set "
-        "the direction over months and years, not each month's move.")
+        "Correlation is a score from -1 to +1. +1 means the two always rise together, -1 "
+        "means one always falls when the other rises, and 0 means no link. With about 100 "
+        "months of data, only scores beyond ±0.2 are strong enough to stand out from chance. "
+        "Orange cells are negative scores, blue cells positive.",
+        "The CBR score of -0.21 at six months is a weak negative link: when the Central "
+        "Bank raised its rate, share returns six months later tended to be lower, but many "
+        "other things also move prices. Credit growth shows -0.28 at six months, the "
+        "opposite of what we would expect, so we do not draw a conclusion from it. All other "
+        "scores lie between -0.16 and +0.09, close to no link. The economy shapes the "
+        "general direction of share prices over months and years, not each month's move.")
 
     st.divider()
 
     # --- PMI regime ---------------------------------------------------------------
-    chart_title("Weak demand hurts BAT most; the PMI is not a reliable signal for the "
-                "whole sector",
+    chart_title("Weak business conditions hurt BAT most; the business survey (PMI) does not "
+                "predict the whole sector",
                 "Average monthly return, %, when the PMI was 50 or above versus below 50.")
     pmi_long = pmi_regimes.melt(id_vars="PMI regime", value_vars=["Sector", "EABL", "BAT"],
                                 var_name="Series", value_name="Return %")
@@ -709,17 +788,19 @@ with tabs[4]:
         "orange bar is months when they worsened.",
         "BAT averaged -1.37% a month when the PMI was below 50, against +0.67% above it. "
         "The sector as a whole did better in weak-PMI months (+1.20% against +0.14%), so the "
-        "PMI alone does not predict the sector. These results show association, not cause "
-        "and effect.")
+        "PMI alone does not predict the sector. These results show that the figures moved "
+        "together; they do not prove that one caused the other.")
 
 # ---------------------------------------------------------------------------
 # TAB 6: OUTLOOK & RECOMMENDATIONS
 # ---------------------------------------------------------------------------
 with tabs[5]:
     st.header("7. 12-month outlook (December 2026 to December 2027)")
-    st.info("**View: Neutral / Selective.** The conditions behind the 2024 to 2026 rally have "
-            "largely run their course, and rising inflation and fuel costs make further rate "
-            "cuts unlikely in the near term.")
+    st.info("**View: Neutral / Selective.** We expect the manufacturing sector to perform "
+            "roughly in line with the overall market (*Neutral*), so the gains will come from "
+            "choosing the right companies (*Selective*). The interest rate cuts behind the "
+            "2024 to 2026 recovery are mostly over, and rising inflation and fuel costs make "
+            "further cuts unlikely in the near term.")
 
     st.subheader("Macro scorecard")
     st.dataframe(pd.DataFrame({
@@ -728,16 +809,17 @@ with tabs[5]:
         "Latest": ["8.75%, on hold", "6.8%, rising", "8.78%, up from 7.5%",
                    "KES 191.38, +25.3% in Jun", "51.3, around 50",
                    "10.6% growth", "129.79, stable"],
-        "Effect on manufacturers": ["Neutral: cuts have stopped",
-                                    "Headwind: costs up, spending squeezed",
-                                    "Headwind: bonds compete with shares",
-                                    "Headwind: energy and transport costs",
-                                    "Neutral: flat demand",
-                                    "Support: lending has recovered",
-                                    "Support: stable import costs"],
+        "Effect on manufacturers": ["Neutral: rate cuts have stopped",
+                                    "Hurts: costs up, shoppers have less to spend",
+                                    "Hurts: safe government paper competes with shares",
+                                    "Hurts: higher energy and transport costs",
+                                    "Neutral: business conditions flat",
+                                    "Helps: bank lending has recovered",
+                                    "Helps: imported materials cost about the same"],
     }), hide_index=True, width="stretch")
-    st.caption("Three headwinds, two neutral and two supports: a balanced picture, which is "
-               "why our call is Neutral rather than Overweight.")
+    st.caption("Three factors hurt, two are neutral and two help: a balanced picture. That is "
+               "why our view is Neutral rather than recommending that investors buy more "
+               "manufacturing shares than usual.")
 
     st.subheader("Scenarios")
     st.dataframe(pd.DataFrame({
@@ -754,19 +836,23 @@ with tabs[5]:
                "in the Evidence tab.")
 
     st.header("8. Recommendations")
+    st.caption("**What the recommendations mean:** *Accumulate* = buy more gradually, "
+               "especially when the price dips. *Hold* = keep the shares you have. *Take "
+               "partial profits* = sell some shares to lock in gains already made. *Avoid* = "
+               "do not buy.")
     st.dataframe(pd.DataFrame({
         "Stock": ["EABL", "BAT Kenya", "Unga, BOC, Carbacid", "Crown Paints, Flame Tree",
                   "Eveready"],
         "12-month change": ["+10.7%", "+23.1%", "+37% to +52%", "+2.5%, +13.3%", "-26.2%"],
         "Recommendation": ["Accumulate on dips", "Hold / Accumulate", "Take partial profits",
                            "Hold", "Avoid"],
-        "Rationale": ["Most liquid; lagged the rally; strong in cutting periods",
-                      "Second most liquid; lowest volatility; defensive demand",
-                      "Large gains already; thin trading",
-                      "Thin trading; sensitive to demand",
-                      "Weak trend; highest volatility"],
+        "Rationale": ["Most traded; rose less than smaller companies; did well when rates were cut",
+                      "Second most traded; steadiest price; people keep buying its products in hard times",
+                      "Large price rises already; few shares trade, so hard to sell quickly",
+                      "Few shares trade; sales depend on how much people spend",
+                      "Price falling; the most up-and-down price of the group"],
     }), hide_index=True, width="stretch")
-    st.markdown("**What to watch:** the CBK's next rate decisions, monthly inflation against "
+    st.markdown("**What to watch:** the Central Bank's next rate decisions, monthly inflation against "
                 "the 7.5% ceiling, fuel price reviews, and whether foreign investors return "
                 "to EABL and BAT.")
 
@@ -776,18 +862,78 @@ with tabs[5]:
         "- USD/KES data begin in May 2023 because of the 1,000-row export cap.\n"
         "- Kerosene is the only fuel series available, and public debt data end in April 2025.\n"
         "- The PMI covers the whole private sector, not manufacturing alone.\n"
-        "- CBR data begin in 2021, so the regime tests cover one rate cycle (64 months).\n"
+        "- **Only one interest rate cycle.** CBR data begin in January 2021, so our tests "
+        "cover a single cycle: rate rises from May 2022 to February 2024 and cuts from August "
+        "2024 to February 2026 (64 months in total). One cycle is a small sample, so the "
+        "pattern may not repeat exactly next time.\n"
         "- Returns are price only and exclude dividends.\n"
-        "- Small caps trade thinly, so their prices can move sharply on a few trades.\n"
-        "- Correlations and regime averages show association, not cause and effect.")
+        "- Smaller companies trade rarely (thinly traded), so their prices can move sharply on a few trades.\n"
+        "- Correlations and the rate-group averages show that figures moved together; they "
+        "do not prove that one caused the other.")
 
     st.header("10. Conclusion")
     st.write(
         "Kenya's listed manufacturers have moved with the interest rate cycle. They fell "
-        "during the 2022 to 2023 tightening and rallied strongly once rates were cut. With "
+        "when interest rates were being raised in 2022 to 2023 and rose strongly once rates "
+        "were cut. With "
         "rates now on hold and inflation rising, we expect slower and more uneven returns over "
-        "the next 12 months, and we favour the liquid leaders, EABL and BAT, over small caps "
-        "that have already risen sharply.")
+        "the next 12 months. We prefer the two largest and most traded companies, EABL and "
+        "BAT, over smaller companies whose prices have already risen sharply.")
+
+# ---------------------------------------------------------------------------
+# TAB 7: GLOSSARY
+# ---------------------------------------------------------------------------
+with tabs[6]:
+    st.header("Glossary: the terms in plain words")
+    st.write("No market knowledge needed. Terms are grouped by where they first appear.")
+    glossary = {
+        "Shares and the stock market": [
+            ("Share", "A small piece of ownership in a company. Owners gain if the company does well."),
+            ("Share price", "What a buyer pays for one share on the stock exchange, in Kenya shillings (KES)."),
+            ("NSE", "The Nairobi Securities Exchange, Kenya's stock market, where shares are bought and sold."),
+            ("Index / NASI", "A single number that tracks many share prices at once. The NASI (NSE All Share Index) covers every share on the NSE, so it shows how the whole market is doing."),
+            ("Sector", "A group of companies in the same line of business. Here, the nine listed manufacturers."),
+            ("Sector index", "Our own index of the eight manufacturers we studied, each counting equally. It starts at 100 in July 2017; 150 would mean the group is worth 50% more."),
+            ("Return", "The percentage change in a share price over a period. KES 100 to KES 110 is a +10% return. Our returns ignore dividends (cash payments to owners)."),
+            ("Small caps", "Smaller companies on the exchange, such as Unga, BOC or Carbacid."),
+            ("Liquid / thinly traded", "A liquid share trades often, so it is easy to buy or sell. A thinly traded share changes hands rarely, so a few trades can move its price a lot."),
+            ("Traded value", "The total money spent buying and selling a share."),
+            ("Net foreign flow", "Shares bought by foreign investors minus shares they sold. Negative means foreigners were net sellers."),
+            ("Volatility", "How much a price swings up and down. 30% annual volatility means prices commonly move about 30% above or below their trend in a year."),
+        ],
+        "The economy": [
+            ("Macroeconomy", "The economy as a whole: interest rates, prices, the exchange rate, fuel costs and business activity."),
+            ("CBR (Central Bank Rate)", "The interest rate set by the Central Bank of Kenya (CBK). Banks' lending rates follow it, so a higher CBR makes loans more expensive."),
+            ("Rate rise / cut / hold", "The Central Bank raising, lowering or keeping its rate unchanged."),
+            ("Inflation", "How fast the prices of everyday goods are rising, compared with a year earlier. The Central Bank aims to keep it between 2.5% and 7.5%."),
+            ("Treasury bill (T-bill)", "A short-term loan to the government. The 91-day rate is what the government pays to borrow for three months. It is seen as a safe investment."),
+            ("Real rate", "The T-bill rate minus inflation: what a saver really earns after rising prices."),
+            ("PMI (Purchasing Managers' Index)", "A monthly survey of Kenyan businesses. Above 50 means conditions are improving; below 50 means they are getting worse."),
+            ("Private credit growth", "How fast bank lending to businesses and households is growing, compared with a year earlier."),
+            ("USD/KES", "How many Kenya shillings one US dollar buys. A higher number means a weaker shilling, which makes imports dearer."),
+            ("Public debt", "Everything the government owes, at home (domestic) and abroad (external)."),
+        ],
+        "Our methods": [
+            ("Correlation", "A score from -1 to +1 showing whether two figures move together. +1: always rise together. -1: one falls when the other rises. 0: no link. Our CBR score of -0.21 is a weak negative link: after rate rises, share returns tended to be a little lower."),
+            ("Lag", "A delay. We compared economic figures with share returns 3 and 6 months later, because the economy takes time to affect companies."),
+            ("Noise level (±0.2)", "With about 100 months of data, scores between -0.2 and +0.2 could easily happen by chance, so we only treat larger scores as meaningful."),
+            ("Regime analysis", "Sorting months into groups (rates being raised, cut or held) and comparing the average share return in each group."),
+            ("Compounded per year", "What a monthly average adds up to over 12 months, when each month's gain builds on the last."),
+            ("Data cleaning", "Finding and fixing impossible values, such as a price typed as KES 17 million instead of KES 13."),
+        ],
+        "Our view and recommendations": [
+            ("Neutral", "We expect the manufacturing sector as a whole to perform roughly in line with the overall market."),
+            ("Selective", "The best opportunities lie in choosing individual companies, not in buying the whole sector."),
+            ("Accumulate", "Buy more gradually, especially when the price dips."),
+            ("Hold", "Keep the shares you already have."),
+            ("Take partial profits", "Sell some shares to lock in gains already made."),
+            ("Avoid", "Do not buy."),
+            ("Scenario", "A possible future. Base = most likely; upside = better than expected; downside = worse than expected."),
+        ],
+    }
+    for group, terms in glossary.items():
+        st.subheader(group)
+        st.markdown("\n".join(f"- **{term}**: {meaning}" for term, meaning in terms))
 
 st.divider()
 st.caption("Team Market Movers · Rock Research Challenge 2026 · Strathmore University. "
